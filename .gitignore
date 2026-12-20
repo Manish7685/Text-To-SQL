@@ -1,0 +1,80 @@
+# Environments
+.venv/
+
+# Secrets (commit .env.example only)
+.env
+.env.*
+!.env.example
+
+# Python build and caches
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Downloaded datasets, model weights and checkpoints (never committed; Spider DBs are fetched by script)
+data/raw/
+data/cache/
+checkpoints/
+models/
+*.gguf
+*.safetensors
+mlruns/
+
+# Run outputs: committed explicitly when they are evidence (e.g. results/spike/*.json)
+results/*
+!results/.gitkeep
+!results/spike/
+results/spike/*
+!results/spike/*/
+results/spike/*/*
+!results/spike/*/*.json
+!results/spike/*/pip-freeze.txt
+# SQL-2: aggregate results only (full per-question predictions stay on Drive; owner decision)
+!results/sql2/
+results/sql2/*
+!results/sql2/*.json
+!results/sql2/*.md
+!results/sql2/*.png
+# SQL-3: the same rule (weights and per-question predictions stay on Drive)
+!results/sql3/
+results/sql3/*
+!results/sql3/*.json
+!results/sql3/*.md
+!results/sql3/*.png
+# SQL-4: the same rule
+!results/sql4/
+results/sql4/*
+!results/sql4/*.json
+!results/sql4/*.md
+!results/sql4/*.png
+# SQL-5: the same rule (GGUF files and per-question predictions stay outside the repo)
+!results/sql5/
+results/sql5/*
+!results/sql5/*.json
+!results/sql5/*.md
+!results/sql5/*.png
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend
+node_modules/
+*.tsbuildinfo
+
+# Web UI (SQL-5 step 3)
+web/dist/
+web/coverage/
+web/test-results/
+web/playwright-report/
+web/e2e-evidence/

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.sqlite binary
+*.db binary
+
+# Vendored third-party code (Spider official evaluator): keep upstream bytes exactly (CRLF).
+src/text2sql/eval/spider_official/** -text

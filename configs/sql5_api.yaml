@@ -1,0 +1,18 @@
+# SQL-5 step 2: FastAPI serving (P1-R50, R51, R52). Models come from the step-1 GGUF config, so
+# the API uses exactly the benchmark's prompt template, decoding (greedy, max_new_tokens) and seed.
+# GGUF paths there are relative to the artifact root (env T2S_ARTIFACT_ROOT, outside the repo).
+stage: sql5-api
+gen_config: configs/sql5_gguf.yaml
+
+# Default (owner decision D1, 2026-12-09; design §15.9): SFT Q4_K_M, the released model and the one
+# Docker serves. Full 1,034-question benchmark: EX 72.0%, median latency 5.30 s, peak RSS 2.14 GiB
+# (results/sql5/benchmark.md). Replaces the provisional base_q8_0 default of 2026-12-06.
+# Override with env T2S_DEFAULT_MODEL.
+default_model: sft_q4_k_m
+
+# Servable variants (each must be a baseline in gen_config). Only one is held in memory at a time.
+models: [base_q8_0, base_q4_k_m, base_f16, sft_q4_k_m, sft_q8_0, sft_f16, olist_q4_k_m]
+
+# Read-only executor limits for /v1/execute (the executor's own defaults).
+exec_timeout_s: 5.0
+row_cap: 1000
